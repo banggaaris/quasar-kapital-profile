@@ -2,25 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ... */
-
+/* PT Quasar Kapital Company Colors */
 @layer base {
   :root {
-
+    /* Company Theme Colors */
+    --quasar-blue: 207 90% 61%;     /* Light Blue #3498db */
+    --quasar-red: 348 83% 58%;      /* Red #e74c3c */
+    --quasar-gold: 48 89% 60%;      /* Gold #f1c40f */
+    
     --background: 0 0% 100%;
-
     --foreground: 240 10% 3.9%;
-
     --card: 0 0% 100%;
-
     --card-foreground: 240 10% 3.9%;
-
     --popover: 0 0% 100%;
-
     --popover-foreground: 240 10% 3.9%;
-
-    --primary: 240 5.9% 10%;
-
+    --primary: var(--quasar-blue);
     --primary-foreground: 0 0% 98%;
 
     --secondary: 240 4.8% 95.9%;
@@ -147,5 +143,35 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .quasar-blue {
+    @apply text-[hsl(var(--quasar-blue))];
+  }
+  .bg-quasar-blue {
+    @apply bg-[hsl(var(--quasar-blue))];
+  }
+  .quasar-red {
+    @apply text-[hsl(var(--quasar-red))];
+  }
+  .bg-quasar-red {
+    @apply bg-[hsl(var(--quasar-red))];
+  }
+  .quasar-gold {
+    @apply text-[hsl(var(--quasar-gold))];
+  }
+  .bg-quasar-gold {
+    @apply bg-[hsl(var(--quasar-gold))];
+  }
+  .border-quasar-blue {
+    @apply border-[hsl(var(--quasar-blue))];
+  }
+  .border-quasar-red {
+    @apply border-[hsl(var(--quasar-red))];
+  }
+  .border-quasar-gold {
+    @apply border-[hsl(var(--quasar-gold))];
   }
 }

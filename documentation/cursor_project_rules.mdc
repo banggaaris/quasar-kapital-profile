@@ -1,0 +1,118 @@
+---
+description: Apply these rules when making changes to the project
+globs:
+alwaysApply: true
+---
+
+Update this rule if user requested changes to the project requirement, etc.
+## Project Overview
+
+*   **Type:** cursor_project_rules
+*   **Description:**
+    
+    ## Comprehensive Repository Summary: quasar-kapital-profile
+    
+    This repository, named "quasar-kapital-profile," appears to be a front-end application primarily focused on building a user profile or similar data management interface. It leverages a modern, component-based architecture with a strong emphasis on type safety and developer experience.
+
+*   **Primary Goal:** Provide a rich, interactive user interface for displaying and managing user profiles with type-safe, reusable component architecture.
+
+## Project Structure
+
+### Framework-Specific Routing
+
+*   **Directory Rules:**
+
+    *   Quasar Framework (Vue 3 SPA): Use `src/router/routes.ts` or `src/router/index.ts` to define route objects loaded by Quasar’s router plugin.
+    *   Example 1: "Quasar SPA" → `src/pages/ProfilePage.vue`, `src/pages/SettingsPage.vue` consumed by `routes.ts`.
+    *   Example 2: "Vue Router (Composition API)" → `src/router/routes.ts` exports an array of route definitions.
+    *   Example 3: "React Integration" → Place React-based UI components under `src/components/react/[ComponentName].tsx` when embedding in Vue pages.
+
+### Core Directories
+
+*   **Versioned Structure:**
+
+    *   `src/components/ui`: React `.tsx` atomic UI components for accordions, dialogs, etc.
+    *   `src/assets`: Vue and React static assets (SVGs, icons) imported by components.
+    *   `public`: Publicly served static files (e.g., `vite.svg`).
+    *   `documentation`: Project documentation, architecture guides, and usage examples.
+    *   `.cursor`: Cursor tool configurations (`best-practices.mdc`, `project-docs-rules.mdc`).
+
+### Key Files
+
+*   `quasar.conf.js`: Quasar CLI config for Vue 3 SPA setup, plugins, and build targets.
+*   `vite.config.ts`: Vite build configuration enabling HMR and Quasar plugin integration.
+*   `src/router/routes.ts`: Central route definitions for pages and lazy-loaded components.
+*   `src/components/ui/accordion.tsx`: Example atomic React component for collapsible sections.
+*   `src/components/ui/alert-dialog.tsx`: Example React dialog component for user confirmations.
+
+## Tech Stack Rules
+
+*   quasar@^2: Enforce Quasar CLI directory structure and entry point (`src/main.ts`), use SFCs for Vue pages.
+*   vue@3: Use Composition API, `<script setup>`, and TypeScript in `.vue` files; avoid Options API.
+*   vite@^4: Maintain `vite.config.ts` with Quasar plugin, enable SSR if needed, and hot module replacement.
+*   react@18: Functional components with hooks only, no deprecated class components or legacy lifecycles.
+*   typescript@^4: Enable `strict` mode, `noImplicitAny`, and `strictNullChecks` in `tsconfig.json`.
+
+## PRD Compliance
+
+*   "Provide interactive data presentation using components like accordions": Enforce that all collapsible sections use `src/components/ui/accordion.tsx` or a Vue wrapper around it.
+*   "Facilitate user interaction through dialogs for confirmations": All modals must use `src/components/ui/alert-dialog.tsx` or its Vue-compatible wrapper.
+
+## App Flow Integration
+
+*   Quasar Vue Routing → `src/router/routes.ts` defines paths to `src/pages/*.vue`, loaded asynchronously.
+*   React UI Components → Imported into Vue pages via `<component :is="ReactWrapper('Accordion')"/>` or direct JSX usage in `.tsx` modules.
+*   Data Fetching → Use `useFetch` (Quasar/Vue) or React server actions within TSX components for profile data.
+
+## Best Practices
+
+*   Quasar Framework (Vue 3)
+    *   Use `<script setup lang="ts">` for all `.vue` files.
+    *   Leverage Quasar’s built-in UI palette and theming instead of custom CSS when possible.
+    *   Define routes in a single `routes.ts` file and lazy-load pages with dynamic imports.
+
+*   Vue 3 (Composition API)
+    *   Encapsulate reusable logic in composables (`src/composables/`).
+    *   Use reactive refs and the `readonly` API for state immutability.
+    *   Avoid mixing Options API with Composition API in the same component.
+
+*   React 18
+    *   Favor functional components and React Hooks for all state and side effects.
+    *   Use `memo` and `useCallback` to prevent unnecessary renders.
+    *   Co-locate component styles (CSS modules or styled-components) within the component folder.
+
+*   TypeScript
+    *   Enable `strict` and `noUnusedLocals` in `tsconfig.json`.
+    *   Define explicit interfaces for all component props and composables.
+    *   Use `unknown` instead of `any` and narrow types at usage points.
+
+*   Vite
+    *   Split code via `import()` for route-based code splitting.
+    *   Use `@/` alias for `src/` imports in `vite.config.ts` to simplify paths.
+    *   Enable `esbuild` optimizations and caching for faster HMR.
+
+## Rules
+
+*   Derive folder and file patterns directly from the versions of Quasar, Vue 3, React 18, TypeScript, and Vite.
+*   If using Quasar SPA (Vue 3): Enforce `src/pages` and `src/router` structure—no mixing with React Router.
+*   If embedding React components: Keep them under `src/components/react` and wrap in Vue when necessary.
+*   Never mix Vue Options API with Composition API; never mix Quasar pages with React Router routes.
+
+## Rules Metrics
+
+Before starting project development, create a metrics file in the root of the project called `cursor_metrics.md`.
+
+### Instructions:
+
+*   Each time a cursor rule is used as context, update `cursor_metrics.md`.
+*   Use the following format for `cursor_metrics.md`:
+
+# Rules Metrics
+
+## Usage
+
+The number of times rules is used as context
+
+*   best-practices.mdc: 0
+*   project-docs-rules.mdc: 0
+*   ...other rules
